@@ -1,0 +1,22 @@
+{
+  "name": "stellwatch",
+  "version": "1.0.0",
+  "description": "STELLWATCH — Stellar issuer & account early warning",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/score.test.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STELLWATCH — Stellar Issuer & Account Early Warning</title>
+<meta name="description" content="Paste a Stellar account or asset issuer and get evidence-backed risk signals from live Horizon data. A transfer is not a sale; the score is not a rug probability.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>STELLWATCH</h1>
+  <p class="tag">Stellar issuer &amp; account early warning. Live Horizon data, evidence first.</p>
+  <p class="honesty">A transfer is not a sale. The score is an evidence summary, not a rug probability.</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="scan" class="active">Scan</button>
+  <button role="tab" data-tab="watch">Watchlist</button>
+  <button role="tab" data-tab="guide">Guide</button>
+</nav>
+
+<main>
+  <section id="tab-scan" class="tab active">
+    <label for="input">Stellar account ID (G…) or asset (CODE:ISSUER)</label>
+    <input id="input" type="text" autocomplete="off" spellcheck="false"
+      placeholder="G… or USDC:G…">
+    <div class="row">
+      <label class="net">Network
+        <select id="network">
+          <option value="mainnet" selected>Mainnet</option>
+          <option value="testnet">Testnet</option>
+        </select>
+      </label>
+      <button id="scanBtn" class="primary">Scan</button>
+      <button id="exampleBtn">Try a known issuer</button>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section id="tab-watch" class="tab">
+    <p class="muted">Saved on this device only. Rescan to see score movement.</p>
+    <div id="watchlist"></div>
+  </section>
+
+  <section id="tab-guide" class="tab">
+    <h2>How STELLWATCH reads an account</h2>
+    <ul>
+      <li><strong>Account age</strong> — first on-chain operation. Young accounts have no track record.</li>
+      <li><strong>Issuer flags</strong> — clawback and revocable freeze mean the issuer can seize or freeze balances.</li>
+      <li><strong>Home domain</strong> — the public identity anchor (stellar.toml). Missing means anonymous.</li>
+      <li><strong>Signers &amp; thresholds</strong> — one key controlling everything is a single point of failure; master weight 0 means locked.</li>
+      <li><strong>Recent outflows</strong> — large transfers out. A transfer is not a sale; intent is not proven by movement.</li>
+      <li><strong>XLM reserve</strong> — headroom above the minimum reserve.</li>
+      <li><strong>Trustlines &amp; holder footprint</strong> — how established the account/asset is.</li>
+    </ul>
+    <h2>Honesty limits</h2>
+    <p>UNKNOWN signals are excluded and coverage is shown — never guessed. The 0–100 score summarises
+    visible evidence; it is not a probability of fraud or collapse. Always verify the issuer's
+    stellar.toml and official channels yourself before trusting an asset.</p>
+    <p>Data: Stellar Horizon public API (mainnet horizon.stellar.org, testnet horizon-testnet.stellar.org).</p>
+  </section>
+</main>
+
+<footer><p>STELLWATCH · built Dec 29, 2026 for Stellar Hacks: Full Orbit · open source</p></footer>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
